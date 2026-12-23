@@ -428,6 +428,67 @@ a:hover {
     filter: invert(1);
 }
 
+.product-carousel .carousel-inner {
+    padding: 8px 58px 20px;
+}
+
+.product-carousel .carousel-control-prev,
+.product-carousel .carousel-control-next {
+    width: 42px;
+    height: 42px;
+    top: 50%;
+    bottom: auto;
+    transform: translateY(-50%);
+    border-radius: 50%;
+    background-color: rgba(0, 0, 0, 0.88);
+    border: 2px solid burlywood;
+    opacity: 1;
+    z-index: 5;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.product-carousel .carousel-control-prev {
+    left: 6px;
+}
+
+.product-carousel .carousel-control-next {
+    right: 6px;
+}
+
+.product-carousel .carousel-control-prev:hover,
+.product-carousel .carousel-control-next:hover {
+    background-color: rgb(172, 114, 38);
+    transform: translateY(-50%) scale(1.06);
+}
+
+.product-carousel .carousel-control-prev-icon,
+.product-carousel .carousel-control-next-icon {
+    filter: none;
+    width: 1.2rem;
+    height: 1.2rem;
+}
+
+.product-carousel .carousel-indicators {
+    position: static;
+    margin: 8px 0 0;
+    gap: 6px;
+}
+
+.product-carousel .carousel-indicators [data-bs-target] {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: #999;
+    border: 0;
+    opacity: 0.6;
+}
+
+.product-carousel .carousel-indicators .active {
+    background-color: rgb(172, 114, 38);
+    opacity: 1;
+}
+
 /* Bootstrap xxl / Laptops & standard desktops (1200px - 1399px) */
 @media (max-width: 1399.98px) {
     .yellow {
@@ -639,6 +700,24 @@ a:hover {
 
     .carousel-inner {
         padding: 0 28px;
+    }
+
+    .product-carousel .carousel-inner {
+        padding: 8px 46px 16px;
+    }
+
+    .product-carousel .carousel-control-prev,
+    .product-carousel .carousel-control-next {
+        width: 36px;
+        height: 36px;
+    }
+
+    .product-carousel .carousel-control-prev {
+        left: 4px;
+    }
+
+    .product-carousel .carousel-control-next {
+        right: 4px;
     }
 
     .photo {

@@ -201,7 +201,8 @@ document.addEventListener('DOMContentLoaded', async () => {
         if (!items.length) return;
 
         const modal = document.getElementById(modalId);
-        const carouselInner = modal?.querySelector(`#${carouselId} .carousel-inner`);
+        const carousel = modal?.querySelector(`#${carouselId}`);
+        const carouselInner = carousel?.querySelector('.carousel-inner');
         if (!carouselInner) return;
 
         const pages = [];
@@ -233,6 +234,17 @@ document.addEventListener('DOMContentLoaded', async () => {
           </div>`
           )
           .join('');
+
+        const indicators = carousel.querySelector('.carousel-indicators');
+        if (indicators) {
+          indicators.innerHTML = pages
+            .map(
+              (_, idx) => `
+            <button type="button" data-bs-target="#${carouselId}" data-bs-slide-to="${idx}"
+              ${idx === 0 ? 'class="active" aria-current="true"' : ''} aria-label="Slide ${idx + 1}"></button>`
+            )
+            .join('');
+        }
 
         bindButtons(carouselInner);
       });
