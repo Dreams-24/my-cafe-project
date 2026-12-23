@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="no-scrollbar">
+    <img class="photo" src="images/close-up-person-taking-photo-food.jpg" alt="Divergent Cafe interior"
+        fetchpriority="high" decoding="async" style="height: 100vh;width: 100%;box-shadow: 6px 6px 6px #0000;">
+    <div class="container-fluid">
+        <div class="overlay-navbar">
+            <nav class="container navbar navbar-expand-md navbar-dark nav-pill nav-pill-gold">
+                <a class="navbar-brand p-0 m-0" href="index.html"><img
+                        src="images/freepik__comic-art-graphic-novel-art-comic-illustration-hig__50410-removebg-preview.png"
+                        alt="" srcset="" style="height: 40px;width: 42px;"></a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar"
+                    aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="mainNavbar">
+                    <div class="navbar-nav w-100 justify-content-around align-items-md-center">
+                        <a class="nav-link text-white" href="products.html">Products</a>
+                        <a class="nav-link text-white" href="Service.html">Service</a>
+                        <a class="nav-link text-white" href="Recipe.html">Recipes</a>
+                        <a class="nav-link text-white" href="contact.html">Contact</a>
+                        <a class="nav-link text-white" href="About.html">About</a>
+                        <div id="navAuthStatus" class="d-none"></div>
+                    </div>
+                </div>
+            </nav>
+        </div>
+
+        <div class="overlay-text1">
+            <h1>Divergent welcomes you <br>to the most diverse cafe in town </h1>
+            <div class="overlay-text2">
+                <span>Brew or order a perfect coffee
+                    based on <br>your mood anywhere anytime</span><br><br>
+
+                <div class="but auth-buttons" style="display: flex; gap: 10px;">
+                    <button class="btn btn-dark" data-bs-toggle="modal" data-bs-target="#sign-inModal"
+                        style="border-radius: 12px;">Sign-in <ion-icon name="person-add-outline"></ion-icon> </button>
+                    <button id="login" class="btn btn-light" data-bs-toggle="modal" data-bs-target="#log-inModal"
+                        style="border-radius: 12px;justify-self: center;">Log-in
+                        <ion-icon name="person-outline">
+                        </ion-icon></button>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Simple Bootstrap Modal -->
+    <div class="modal fade" id="sign-inModal" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Create Account (Sign Up)</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <form id="signUpForm">
+                    <div style="display: flex;flex-direction: column;justify-content: center;" class="modal-body">
+                        <div id="signupFeedback" class="alert alert-danger py-2 px-3 small d-none" role="alert"></div>
+                        <input id="signupName" class="form-control mb-3" style="border-radius: 10px;text-align: center;" type="text" placeholder="Name" autofocus required>
+                        <input id="signupEmail" class="form-control mb-3" style="border-radius: 10px;text-align: center" type="email" placeholder="Email" required>
+                        <input id="signupPassword" class="form-control mb-3" type="password" style="border-radius: 10px;text-align: center" placeholder="Password (min 6 chars)" minlength="6" required>
+                        <p class="text-center mb-2">Or use a social network</p>
+                        <div class="links d-flex gap-3 justify-content-center">
+                            <a href="https://www.google.com" style="color: black;"><ion-icon name="logo-google"></ion-icon></a>
+                            <a href="https://x.com" style="color: black;"><ion-icon name="logo-twitter"></ion-icon></a>
+                            <a href="https://instagram.com" style="color: black;"><ion-icon name="logo-instagram"></ion-icon></a>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                        <button id="signupSubmitBtn" type="submit" class="btn btn-primary">Sign Up</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="log-inModal" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Log In</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <form id="loginForm">
+                    <div style="display: flex;flex-direction: column;justify-content: center;" class="modal-body">
+                        <div id="loginFeedback" class="alert alert-danger py-2 px-3 small d-none" role="alert"></div>
+                        <input id="loginEmail" class="form-control mb-3" style="border-radius: 10px;text-align: center;" type="email" placeholder="Email" autofocus required>
+                        <input id="loginPassword" class="form-control mb-3" type="password" style="border-radius: 10px;text-align: center" placeholder="Password" required>
+                        <button id="loginSubmitBtn" type="submit" class="btn btn-primary col-10 mx-auto mb-3">Login</button>
+                        <p class="text-center mb-2">Login using your social network</p>
+                        <div class="links d-flex gap-3 justify-content-center">
+                            <a href="https://www.google.com" style="color: black;"><ion-icon name="logo-google"></ion-icon></a>
+                            <a href="https://x.com" style="color: black;"><ion-icon name="logo-twitter"></ion-icon></a>
+                            <a href="https://instagram.com" style="color: black;"><ion-icon name="logo-instagram"></ion-icon></a>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/Index.js"></script>
+</body>
+
+</html>
