@@ -8,10 +8,11 @@ document.addEventListener('DOMContentLoaded', function () {
     function getSelectedItems() {
         const checkboxes = document.querySelectorAll('#order input[type="checkbox"]:checked');
         return Array.from(checkboxes).map(function (cb) {
-            const p = cb.closest('p');
-            const col = cb.closest('.col-12');
-            const category = col?.querySelector('h5')?.textContent.trim().toLowerCase() || 'menu';
-            const rawName = p ? p.childNodes[0]?.textContent?.trim() : 'Item';
+            const row = cb.closest('.order-item-row') || cb.closest('p');
+            const card = cb.closest('.order-category-card') || cb.closest('.col-12');
+            const category = card?.querySelector('h5')?.textContent.trim().toLowerCase() || 'menu';
+            const nameEl = row?.querySelector('.order-item-name');
+            const rawName = nameEl ? nameEl.textContent.trim() : (row ? row.childNodes[0]?.textContent?.trim() : 'Item');
             return {
                 name: rawName || 'Item',
                 category: category,

@@ -92,9 +92,6 @@
                 <img class="ingredient" src="images/Honey.jpg" alt="Honey" loading="lazy" decoding="async">
                 <img class="ingredient" src="images/vicky-ng-yIh0i6TYGrs-unsplash.jpg" alt="Cafe ingredients" loading="lazy" decoding="async">
             </div>
-            <div class="mt-4 text-center text-lg-start">
-                <button class="btn btn-secondary" data-bs-toggle="modal" data-bs-target="#order">Order now</button>
-            </div>
 
         </div>
 
@@ -156,77 +153,113 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
 
     <div class="modal fade" id="order" aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title" id="exampleModalToggleLabel">
-                        What would you like today?
-                    </h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        <div class="modal-dialog modal-dialog-centered modal-lg modal-dialog-scrollable">
+            <div class="modal-content cafe-modal">
+                <div class="modal-header cafe-modal-header">
+                    <div>
+                        <h5 class="modal-title mb-0" id="exampleModalToggleLabel">
+                            What would you like today?
+                        </h5>
+                        <small class="text-white-50">Select items from our café menu to build your order</small>
+                    </div>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
-                <div class="modal-body">
+                <div class="modal-body cafe-modal-body">
                     <div class="row g-3">
-                        <div class="col-12 col-sm-4">
-                            <h5>Coffee</h5>
-                            <p>Lattle <span style="font-size: 15px;">$5</span><input type="checkbox" data-price="5"
-                                    onchange="calculateTotal()"></p>
-                            <p>Americano <span style="font-size: 15px;">$5</span><input type="checkbox" data-price="5"
-                                    onchange="calculateTotal()">
-                            </p>
-                            <p>Espresso <span style="font-size: 15px;">$6</span><input type="checkbox" data-price="6"
-                                    onchange="calculateTotal()">
-                            </p>
-                            <p>Mocha <span style="font-size: 15px;">$5</span><input type="checkbox" data-price="5"
-                                    onchange="calculateTotal()"></p>
-                            <p>Cortado <span style="font-size: 15px;">$6</span> <input type="checkbox" data-price="6"
-                                    onchange="calculateTotal()">
-                            </p>
-                            <p>Iced Coffee <span style="font-size: 15px;">$4</span><input type="checkbox" data-price="4"
-                                    onchange="calculateTotal()">
-                            </p>
+                        <div class="col-12 col-md-4">
+                            <div class="order-category-card h-100">
+                                <h5 class="order-category-title">Coffee</h5>
+                                <label class="order-item-row">
+                                    <span class="order-item-name">Latte</span>
+                                    <span class="order-item-meta"><span class="order-price-tag">$5</span><input class="form-check-input" type="checkbox" data-price="5" onchange="calculateTotal()"></span>
+                                </label>
+                                <label class="order-item-row">
+                                    <span class="order-item-name">Americano</span>
+                                    <span class="order-item-meta"><span class="order-price-tag">$5</span><input class="form-check-input" type="checkbox" data-price="5" onchange="calculateTotal()"></span>
+                                </label>
+                                <label class="order-item-row">
+                                    <span class="order-item-name">Espresso</span>
+                                    <span class="order-item-meta"><span class="order-price-tag">$6</span><input class="form-check-input" type="checkbox" data-price="6" onchange="calculateTotal()"></span>
+                                </label>
+                                <label class="order-item-row">
+                                    <span class="order-item-name">Mocha</span>
+                                    <span class="order-item-meta"><span class="order-price-tag">$5</span><input class="form-check-input" type="checkbox" data-price="5" onchange="calculateTotal()"></span>
+                                </label>
+                                <label class="order-item-row">
+                                    <span class="order-item-name">Cortado</span>
+                                    <span class="order-item-meta"><span class="order-price-tag">$6</span><input class="form-check-input" type="checkbox" data-price="6" onchange="calculateTotal()"></span>
+                                </label>
+                                <label class="order-item-row">
+                                    <span class="order-item-name">Iced Coffee</span>
+                                    <span class="order-item-meta"><span class="order-price-tag">$4</span><input class="form-check-input" type="checkbox" data-price="4" onchange="calculateTotal()"></span>
+                                </label>
+                            </div>
                         </div>
 
-                        <div class="col-12 col-sm-4">
-                            <h5>Snacks</h5>
-                            <p>3 Cupcakes <span style="font-size: 15px;">$8</span><input type="checkbox" data-price="8"
-                                    onchange="calculateTotal()">
-                            </p>
-                            <p>2 Jam Donuts <span style="font-size: 15px;">$5</span><input type="checkbox"
-                                    data-price="5" onchange="calculateTotal()"></p>
-                            <p>Bread and egg <span style="font-size: 15px;">$8</span> <input type="checkbox"
-                                    data-price="8" onchange="calculateTotal()"></p>
-                            <p>Muffins box <span style="font-size: 15px;">$12</span><input type="checkbox"
-                                    data-price="12" onchange="calculateTotal()"></p>
-                            <p>Cookies box <span style="font-size: 15px;">$10</span><input type="checkbox"
-                                    data-price="10" onchange="calculateTotal()"></p>
-                            <p>Vanilla Ice cream <span style="font-size: 15px;">$4</span><input type="checkbox"
-                                    data-price="4" onchange="calculateTotal()"></p>
+                        <div class="col-12 col-md-4">
+                            <div class="order-category-card h-100">
+                                <h5 class="order-category-title">Snacks</h5>
+                                <label class="order-item-row">
+                                    <span class="order-item-name">3 Cupcakes</span>
+                                    <span class="order-item-meta"><span class="order-price-tag">$8</span><input class="form-check-input" type="checkbox" data-price="8" onchange="calculateTotal()"></span>
+                                </label>
+                                <label class="order-item-row">
+                                    <span class="order-item-name">2 Jam Donuts</span>
+                                    <span class="order-item-meta"><span class="order-price-tag">$5</span><input class="form-check-input" type="checkbox" data-price="5" onchange="calculateTotal()"></span>
+                                </label>
+                                <label class="order-item-row">
+                                    <span class="order-item-name">Bread and egg</span>
+                                    <span class="order-item-meta"><span class="order-price-tag">$8</span><input class="form-check-input" type="checkbox" data-price="8" onchange="calculateTotal()"></span>
+                                </label>
+                                <label class="order-item-row">
+                                    <span class="order-item-name">Muffins box</span>
+                                    <span class="order-item-meta"><span class="order-price-tag">$12</span><input class="form-check-input" type="checkbox" data-price="12" onchange="calculateTotal()"></span>
+                                </label>
+                                <label class="order-item-row">
+                                    <span class="order-item-name">Cookies box</span>
+                                    <span class="order-item-meta"><span class="order-price-tag">$10</span><input class="form-check-input" type="checkbox" data-price="10" onchange="calculateTotal()"></span>
+                                </label>
+                                <label class="order-item-row">
+                                    <span class="order-item-name">Vanilla Ice cream</span>
+                                    <span class="order-item-meta"><span class="order-price-tag">$4</span><input class="form-check-input" type="checkbox" data-price="4" onchange="calculateTotal()"></span>
+                                </label>
+                            </div>
                         </div>
 
-                        <div class="col-12 col-sm-4">
-                            <h5>Drinks</h5>
-                            <p>Smoothies <span style="font-size: 15px;">$4</span><input type="checkbox" data-price="4"
-                                    onchange="calculateTotal()">
-                            </p>
-                            <p>Cold brew <span style="font-size: 15px;">$4</span><input type="checkbox" data-price="4"
-                                    onchange="calculateTotal()">
-                            </p>
-                            <p>Yogurt <span style="font-size: 15px;">$5</span><input type="checkbox" data-price="5"
-                                    onchange="calculateTotal()"></p>
-                            <p>soft drinks <span style="font-size: 15px;">$4</span><input type="checkbox" data-price="4"
-                                    onchange="calculateTotal()">
-                            </p>
-                            <p>lemon juice <span style="font-size: 15px;">$4</span><input type="checkbox" data-price="4"
-                                    onchange="calculateTotal()">
-                            </p>
-                            <p>Orange juice <span style="font-size: 15px;">$5</span><input type="checkbox"
-                                    data-price="5" onchange="calculateTotal()"></p>
+                        <div class="col-12 col-md-4">
+                            <div class="order-category-card h-100">
+                                <h5 class="order-category-title">Drinks</h5>
+                                <label class="order-item-row">
+                                    <span class="order-item-name">Smoothies</span>
+                                    <span class="order-item-meta"><span class="order-price-tag">$4</span><input class="form-check-input" type="checkbox" data-price="4" onchange="calculateTotal()"></span>
+                                </label>
+                                <label class="order-item-row">
+                                    <span class="order-item-name">Cold brew</span>
+                                    <span class="order-item-meta"><span class="order-price-tag">$4</span><input class="form-check-input" type="checkbox" data-price="4" onchange="calculateTotal()"></span>
+                                </label>
+                                <label class="order-item-row">
+                                    <span class="order-item-name">Yogurt</span>
+                                    <span class="order-item-meta"><span class="order-price-tag">$5</span><input class="form-check-input" type="checkbox" data-price="5" onchange="calculateTotal()"></span>
+                                </label>
+                                <label class="order-item-row">
+                                    <span class="order-item-name">Soft drinks</span>
+                                    <span class="order-item-meta"><span class="order-price-tag">$4</span><input class="form-check-input" type="checkbox" data-price="4" onchange="calculateTotal()"></span>
+                                </label>
+                                <label class="order-item-row">
+                                    <span class="order-item-name">Lemon juice</span>
+                                    <span class="order-item-meta"><span class="order-price-tag">$4</span><input class="form-check-input" type="checkbox" data-price="4" onchange="calculateTotal()"></span>
+                                </label>
+                                <label class="order-item-row">
+                                    <span class="order-item-name">Orange juice</span>
+                                    <span class="order-item-meta"><span class="order-price-tag">$5</span><input class="form-check-input" type="checkbox" data-price="5" onchange="calculateTotal()"></span>
+                                </label>
+                            </div>
                         </div>
                     </div>
                 </div>
-                <div class="modal-footer">
-                    <div id="totalAmount">Total: $0</div>
-                    <button class="btn btn-primary" data-bs-target="#exampleModalToggle2" data-bs-toggle="modal">
+                <div class="modal-footer cafe-modal-footer justify-content-between">
+                    <div id="totalAmount" class="order-total-pill">Total: $0</div>
+                    <button class="btn btn-dark px-4 rounded-pill" data-bs-target="#exampleModalToggle2" data-bs-toggle="modal">
                         Next
                     </button>
                 </div>
@@ -238,27 +271,27 @@
     <div class="modal fade" id="exampleModalToggle2" aria-hidden="true" aria-labelledby="exampleModalToggleLabel2"
         tabindex="-1">
         <div class="modal-dialog modal-dialog-centered">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title" id="exampleModalToggleLabel2">
-                        Your total amount is
+            <div class="modal-content cafe-modal">
+                <div class="modal-header cafe-modal-header">
+                    <h5 class="modal-title mb-0" id="exampleModalToggleLabel2">
+                        Order & Payment Summary
                     </h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
-                <div class="modal-body">
-                    <div id="orderSummaryText">You selected nothing.</div>
+                <div class="modal-body cafe-modal-body">
+                    <div id="orderSummaryText" class="order-summary-card">You selected nothing.</div>
                     <div id="paymentConfirmBox" class="payment-confirm-box d-none">
                         <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
                             <span class="fw-semibold">Are you sure you want to make this payment?</span>
-                            <button id="confirmPayBtn" type="button" class="btn btn-success px-4">Pay</button>
+                            <button id="confirmPayBtn" type="button" class="btn btn-success px-4 rounded-pill">Pay</button>
                         </div>
                     </div>
                 </div>
-                <div class="modal-footer">
-                    <button class="btn btn-secondary" data-bs-target="#order" data-bs-toggle="modal">
+                <div class="modal-footer cafe-modal-footer">
+                    <button class="btn btn-secondary rounded-pill px-3" data-bs-target="#order" data-bs-toggle="modal">
                         Back
                     </button>
-                    <button class="btn btn-outline-secondary" data-bs-dismiss="modal">
+                    <button class="btn btn-outline-secondary rounded-pill px-3" data-bs-dismiss="modal">
                         Close
                     </button>
                 </div>
